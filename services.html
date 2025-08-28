@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | FX DEBONAIR$</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0a0e17;
+            --primary-blue: #14213d;
+            --accent-gold: #fca311;
+            --accent-light: #e5e5e5;
+            --text-white: #ffffff;
+            --text-gray: #f2f2f2;
+            --glass-dark: rgba(10, 14, 23, 0.7);
+            --glass-light: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: var(--glass-dark);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(10, 14, 23, 0.95);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--text-white);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Page Hero */
+        .page-hero {
+            height: 50vh;
+            background: linear-gradient(rgba(10, 14, 23, 0.8), rgba(10, 14, 23, 0.8)), url('https://images.unsplash.com/photo-1613243555978-636c48dc653c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .page-hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 1;
+            padding: 0 20px;
+        }
+
+        .page-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #e5a00d;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(252, 163, 17, 0.3);
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 100px 0;
+            background: var(--primary-blue);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent-gold);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--glass-dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        .service-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+
+        .service-price {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 100px 0;
+            background: var(--primary-dark);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--glass-dark);
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            color: var(--accent-gold);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 20px 20px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 80px 0;
+            background: linear-gradient(rgba(10, 14, 23, 0.9), rgba(10, 14, 23, 0.9)), url('https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Floating Support Button */
+        .support-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(252, 163, 17, 0.4);
+            z-index: 999;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .support-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(252, 163, 17, 0.6);
+        }
+
+        /* Payment Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--primary-blue);
+            width: 90%;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 30px;
+            position: relative;
+            transform: translateY(50px);
+            transition: transform 0.5s ease;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: var(--text-white);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-gold);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-body {
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--glass-border);
+            border-radius: 5px;
+            background: var(--glass-dark);
+            color: var(--text-white);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Success Modal */
+        .success-modal {
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .telegram-redirect {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(0, 136, 204, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #0088cc;
+        }
+
+        .telegram-redirect p {
+            margin-bottom: 15px;
+        }
+
+        .telegram-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .telegram-btn:hover {
+            background: #006da3;
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(252, 163, 17, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(252, 163, 17, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(252, 163, 17, 0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .page-hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: var(--primary-blue);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+
+            .hamburger {
+                display: block;
+                z-index: 1000;
+            }
+
+            .hamburger i {
+                font-size: 1.8rem;
+                color: var(--text-white);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 12px 25px;
+            }
+
+            .service-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">FX <span>DEBONAIR$</span></a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container page-hero-content">
+            <h1>Our Premium Services</h1>
+            <p>Discover our comprehensive range of forex and crypto trading services designed to maximize your profits
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Trading Services</h2>
+                <p>Professional services tailored to meet your trading needs</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- 1v1 Mentorship -->
+                <div class="service-card" data-service="mentorship">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                            alt="1v1 Mentorship">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h3>1v1 Mentorship</h3>
+                        <p>Personalized one-on-one trading mentorship with our experts. Get customized guidance and
+                            direct access to experienced traders.</p>
+                        <div class="service-price">$150</div>
+                        <a class="btn">Enroll Now</a>
+                    </div>
+                </div>
+
+                <!-- VIP Signal Group -->
+                <div class="service-card" data-service="vip-signals">
+                    <div class="service-image">
+                        <img src="signals.png"
+                            alt="VIP Signal Group">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>VIP Signal Group</h3>
+                        <p>Get access to premium trading signals with 2-5 signals daily and 80-98% accuracy. Join our
+                            exclusive VIP community.</p>
+                        <div class="service-price">$100</div>
+                        <a class="btn">Subscribe Now</a>
+                    </div>
+                </div>
+
+                <!-- Masterclass -->
+                <div class="service-card" data-service="masterclass">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                            alt="Masterclass">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Masterclass</h3>
+                        <p>Beginner to advanced intensive course with one month training program. Learn proven
+                            strategies and risk management techniques.</p>
+                        <div class="service-price">$50</div>
+                        <a class="btn">Enroll Now</a>
+                    </div>
+                </div>
+
+                <!-- Account Management -->
+                <div class="service-card" data-service="account-management">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                            alt="Account Management">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <h3>Account Management</h3>
+                        <p>Let our experts manage your trading account with proven strategies. We focus on risk
+                            management and consistent returns.</p>
+                        <div class="service-price">15% Profit Share</div>
+                        <a class="btn">Get Started</a>
+                    </div>
+                </div>
+
+                <!-- Copy Trading -->
+                <div class="service-card" data-service="copy-trading">
+                    <div class="service-image">
+                        <img src="copy.png"
+                            alt="Copy Trading">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Copy Trading</h3>
+                        <p>Automatically copy trades from our expert traders. Perfect for those who want to benefit from
+                            our strategies without active trading.</p>
+                        <div class="service-price">10% Performance Fee</div>
+                        <a class="btn">Start Copying</a>
+                    </div>
+                </div>
+
+                <!-- Advanced Technical Analysis -->
+                <div class="service-card" data-service="technical-analysis">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                            alt="Advanced Technical Analysis">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Advanced Technical Analysis</h3>
+                        <p>Deep dive into advanced chart patterns, indicators, and market analysis techniques to enhance
+                            your trading decisions.</p>
+                        <div class="service-price">$75</div>
+                        <a class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about our services</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What's included in the 1v1 Mentorship? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our 1v1 Mentorship includes:</p>
+                        <ul>
+                            <li>Access to VIP signal groups</li>
+                            <li>Three months of personalized training</li>
+                            <li>Direct communication with experienced traders</li>
+                            <li>Certification of completion</li>
+                            <li>Customized trading strategy development</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What can I expect from the VIP Signal Group? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our VIP Signal Group provides:</p>
+                        <ul>
+                            <li>2-5 high-quality signals daily</li>
+                            <li>80-98% accuracy rate</li>
+                            <li>Detailed entry and exit points</li>
+                            <li>Risk management guidance</li>
+                            <li>24/7 support and market updates</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What does the Masterclass cover? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our Masterclass includes:</p>
+                        <ul>
+                            <li>Beginner to advanced curriculum</li>
+                            <li>One month intensive training program</li>
+                            <li>Technical and fundamental analysis</li>
+                            <li>Risk management strategies</li>
+                            <li>Practical trading sessions</li>
+                            <li>Lifetime access to course materials</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does Account Management work? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>With our Account Management service:</p>
+                        <ul>
+                            <li>We manage your trading account on your behalf</li>
+                            <li>Focus on risk-managed, consistent returns</li>
+                            <li>Regular performance reports</li>
+                            <li>15% profit sharing on gains</li>
+                            <li>Minimum investment of $1,000 required</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I access the services after payment? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>After successful payment, you will be redirected to our Telegram channel where you can
+                            directly message the owner for access instructions. You'll receive all necessary links and
+                            credentials within 24 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Trading?</h2>
+                <p>Join our community of successful traders and start your journey to financial freedom today</p>
+                <a href="#" class="btn">Get Started Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">FX DEBONAIR$</a>
+                    <p>Premium forex & crypto trading services since 2024. We're committed to helping traders achieve
+                        financial freedom.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-icon"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">1v1 Mentorship</a></li>
+                        <li><a href="#">VIP Signal Group</a></li>
+                        <li><a href="#">Masterclass</a></li>
+                        <li><a href="#">Account Management</a></li>
+                        <li><a href="#">Copy Trading</a></li>
+                        <li><a href="#">Technical Analysis</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> fxdebonair@gmail.com</li>
+                        <li><i class="fas fa-phone"></i>+234-906-883-3718</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Global Services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2024 FX DEBONAIR$. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Support Button -->
+    <a href="#" class="support-button">
+        <i class="fas fa-headset"></i>
+    </a>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-header">
+                <h2 id="modal-title">Enroll in <span id="service-name">Service</span></h2>
+                <p>Complete your purchase securely with Paystack</p>
+            </div>
+            <div class="modal-body">
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount to Pay</label>
+                        <input type="text" id="amount" readonly>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="paystack-btn">Pay Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content success-modal">
+            <button class="modal-close">&times;</button>
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="modal-header">
+                <h2>Payment Successful!</h2>
+                <p>Thank you for your purchase</p>
+            </div>
+            <div class="modal-body">
+                <p>Your enrollment was successful. You will receive a confirmation email shortly.</p>
+
+                <div class="telegram-redirect">
+                    <p><strong>Next Step:</strong> Join our Telegram group to get started and connect with our community
+                    </p>
+                    <a href="https://t.me/fxdebonair" class="telegram-btn" target="_blank">
+                        <i class="fab fa-telegram"></i> Join Telegram Group
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+        // Service data
+        const services = {
+            mentorship: {
+                title: "1v1 Mentorship",
+                price: 150,
+                features: [
+                    "Access to VIP signal groups",
+                    "Three months training",
+                    "Certification of completion",
+                    "Personalized guidance",
+                    "Direct access to experts"
+                ]
+            },
+            "vip-signals": {
+                title: "VIP Signal Group",
+                price: 100,
+                features: [
+                    "2-5 signals daily",
+                    "80-98% accuracy",
+                    "Detailed analysis",
+                    "24/7 support",
+                    "Risk management guidance"
+                ]
+            },
+            masterclass: {
+                title: "Masterclass",
+                price: 50,
+                features: [
+                    "Beginner to advanced course",
+                    "One month training program",
+                    "Comprehensive curriculum",
+                    "Practical trading sessions",
+                    "Lifetime access to materials"
+                ]
+            },
+            "account-management": {
+                title: "Account Management",
+                price: 0,
+                features: [
+                    "Professional account management",
+                    "15% profit sharing",
+                    "Risk-managed trading",
+                    "Regular performance reports",
+                    "Minimum $1,000 investment"
+                ]
+            },
+            "copy-trading": {
+                title: "Copy Trading",
+                price: 0,
+                features: [
+                    "Automated trade copying",
+                    "10% performance fee",
+                    "Multiple expert traders",
+                    "Risk management settings",
+                    "24/7 monitoring"
+                ]
+            },
+            "technical-analysis": {
+                title: "Advanced Technical Analysis",
+                price: 75,
+                features: [
+                    "Advanced chart patterns",
+                    "Indicator mastery",
+                    "Market analysis techniques",
+                    "Practical application",
+                    "Lifetime access"
+                ]
+            }
+        };
+
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', function () {
+            navLinks.classList.toggle('active');
+
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+
+        // Payment modal functionality
+        const paymentModal = document.getElementById('payment-modal');
+        const successModal = document.getElementById('success-modal');
+        const modalTitle = document.getElementById('service-name');
+        const amountInput = document.getElementById('amount');
+        const modalCloseButtons = document.querySelectorAll('.modal-close');
+        const paystackBtn = document.getElementById('paystack-btn');
+
+        // Service buttons
+        document.querySelectorAll('.service-card .btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const serviceCard = button.closest('.service-card');
+                const serviceKey = serviceCard.getAttribute('data-service');
+                const service = services[serviceKey];
+
+                modalTitle.textContent = service.title;
+
+                if (service.price > 0) {
+                    amountInput.value = `$${service.price}`;
+                    paystackBtn.textContent = "Pay Now";
+                } else {
+                    amountInput.value = "Custom Pricing - We'll contact you";
+                    paystackBtn.textContent = "Request Quote";
+                }
+
+                paymentModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close modals
+        modalCloseButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                paymentModal.classList.remove('active');
+                successModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        });
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Paystack payment handler
+        paystackBtn.addEventListener('click', () => {
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
+            const amountText = amountInput.value;
+
+            // Validate form
+            if (!email || !name) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Extract amount value (remove $ sign and any commas)
+            let amount = 0;
+            if (amountText !== "Custom Pricing - We'll contact you") {
+                amount = parseInt(amountText.replace('$', '').replace(',', '')) * 100; // Convert to kobo
+            }
+
+            if (amount > 0) {
+                // Initialize Paystack
+                const handler = PaystackPop.setup({
+                    key: 'pk_test_your_public_key_here', // Replace with your public key
+                    email: email,
+                    amount: amount,
+                    currency: 'USD',
+                    ref: 'FX' + Math.floor((Math.random() * 1000000000) + 1), // Generate a random reference
+                    firstname: name.split(' ')[0],
+                    lastname: name.split(' ')[1] || '',
+                    metadata: {
+                        custom_fields: [
+                            {
+                                display_name: "Service Name",
+                                variable_name: "service_name",
+                                value: modalTitle.textContent
+                            }
+                        ]
+                    },
+                    callback: function (response) {
+                        // Payment successful - show success modal
+                        paymentModal.classList.remove('active');
+                        successModal.classList.add('active');
+
+                        // You can also save the transaction details to your database here
+                        console.log('Payment successful!', response);
+                    },
+                    onClose: function () {
+                        // User closed the payment modal
+                        alert('Payment was not completed. Window closed.');
+                    }
+                });
+
+                handler.openIframe();
+            } else {
+                // For custom pricing
+                alert('Thank you for your interest! Our team will contact you within 24 hours to discuss pricing options.');
+                paymentModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // FAQ accordion functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Simple animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 1.5s ease-in-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .faq-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
